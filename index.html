@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Chris's Christmas List 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Layout: one evergreen field, items hung as gift tags in a wrapping row. Single committed look (dark). */
+:root{
+  --pine:#0f2a1f; --pine-2:#163a2b; --berry:#b3261e; --berry-ink:#ffffff;
+  --tag:#f7efdf; --tag-taken:#e4dac5; --tag-ink:#2a1d14; --muted:#6b5a4a; --gold:#d4b04c; --snow:#e9f1ec;
+  --display:"Mountains of Christmas","Georgia",serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+html,body{margin:0}
+body{background:var(--pine);color:var(--snow);font-family:var(--body);font-size:16px;line-height:1.5;
+  background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.06) 0 2px,transparent 3px),radial-gradient(circle at 70% 40%,rgba(255,255,255,.05) 0 1.5px,transparent 2.5px),radial-gradient(circle at 40% 80%,rgba(255,255,255,.05) 0 2px,transparent 3px);
+  background-size:140px 140px,190px 190px,230px 230px}
+.wrap{max-width:1040px;margin:0 auto;padding-block:48px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+header{display:grid;gap:10px;text-align:left}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(44px,8vw,76px);line-height:1;margin:0;color:var(--snow);text-wrap:balance}
+.lede{max-width:60ch;margin:0;color:#c9d8cf}
+.note{max-width:60ch;margin:0;padding:10px 14px;border-left:3px solid var(--gold);background:rgba(255,255,255,.06);color:var(--snow);font-size:15px}
+.tags{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:start}
+.tag{position:relative;background:var(--tag);color:var(--tag-ink);border-radius:6px 6px 14px 14px;padding:44px 24px 24px;display:grid;gap:14px;min-width:0;
+  clip-path:polygon(18% 0,82% 0,100% 12%,100% 100%,0 100%,0 12%);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.tag::before{content:"";position:absolute;top:14px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--pine);box-shadow:inset 0 0 0 3px var(--gold)}
+.tag.taken{background:var(--tag-taken)}
+.to{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:center}
+.tag h2{font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+.why{margin:0;color:var(--muted);font-size:15px}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-top:1px dashed #cbb99a;padding-top:14px;margin-top:auto}
+.price{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.price small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.buy{display:inline-block;background:var(--berry);color:var(--berry-ink);text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px}
+.buy:hover{filter:brightness(1.1)}
+.buy:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.claim{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.claim:empty{display:none}
+.state{margin:0;font-size:15px;font-weight:500;color:var(--tag-ink)}
+.state strong{font-weight:700}
+.claim-btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:9px 16px;border-radius:999px;border:2px solid var(--pine);background:transparent;color:var(--pine);cursor:pointer}
+.claim-btn:hover{background:var(--pine);color:var(--snow)}
+.claim-btn:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+.claim-btn[disabled]{opacity:.5;cursor:default}
+.claim-btn.quiet{border-color:transparent;text-decoration:underline;padding-inline:8px}
+.claim-btn.quiet:hover{background:transparent;color:var(--berry)}
+
+.name-label{display:grid;gap:4px;font-size:13px;color:var(--muted);flex:1 1 100%}
+.name-input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:2px solid var(--pine);border-radius:10px;background:#fff;color:var(--tag-ink)}
+.name-input:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+footer{color:#9fb6a8;font-size:14px;max-width:60ch;display:grid;gap:8px}
+footer p{margin:0}
+@media (prefers-reduced-motion:no-preference){.tag{transition:transform .2s ease}.tag:hover{transform:rotate(-1deg) translateY(-3px)}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Christmas 2026</div>
+    <h1>Chris's Christmas List</h1>
+    <p class="lede">These are the things I'd love this year. Each button goes straight to the store, so you can order from there. After you buy something, tap <strong>I bought this</strong> so nobody else doubles up.</p>
+    <p class="note" id="note" role="status" hidden></p>
+  </header>
+
+  <section class="tags" aria-label="Wish list">
+    <article class="tag" data-id="porsche-artifacts">
+      <div class="to">To: Chris</div>
+      <h2>Artifacts: Porsche Motorsport</h2>
+      <p class="why">The big book of Porsche's racing history, from ERG.</p>
+      <div class="row">
+        <div class="price">$350.00<small>at ERG</small></div>
+        <a class="buy" href="https://erg.media/products/artifacts-porsche-motorsport" target="_blank" rel="noopener">Buy at ERG</a>
+      </div>
+      <div class="claim"></div>
+    </article>
+
+    <article class="tag" data-id="magic-keyboard">
+      <div class="to">To: Chris</div>
+      <h2>Apple Magic Keyboard with Touch ID and Numeric Keypad</h2>
+      <p class="why">The black-key version, USB-C. For a Mac with Apple silicon.</p>
+      <div class="row">
+        <div class="price">$199.00<small>at Amazon</small></div>
+        <a class="buy" href="https://www.amazon.com/dp/B0HGGJGV5M" target="_blank" rel="noopener">Buy at Amazon</a>
+      </div>
+      <div class="claim"></div>
+    </article>
+
+    <article class="tag" data-id="owc-express-4m2">
+      <div class="to">To: Chris</div>
+      <h2>OWC Express 4M2 SSD Enclosure</h2>
+      <p class="why">A four-slot USB4 case for NVMe drives. It holds all my footage.</p>
+      <div class="row">
+        <div class="price">$199.99<small>at Amazon</small></div>
+        <a class="buy" href="https://www.amazon.com/dp/B0FFJWMRN2" target="_blank" rel="noopener">Buy at Amazon</a>
+      </div>
+      <div class="claim"></div>
+    </article>
+
+    <article class="tag" data-id="stream-deck-plus">
+      <div class="to">To: Chris</div>
+      <h2>Elgato Stream Deck +</h2>
+      <p class="why">A deck of buttons and dials, so my everyday work tasks each take one press.</p>
+      <div class="row">
+        <div class="price">$159.99<small>at Amazon</small></div>
+        <a class="buy" href="https://www.amazon.com/dp/B0BJL8SJ59" target="_blank" rel="noopener">Buy at Amazon</a>
+      </div>
+      <div class="claim"></div>
+    </article>
+
+    <article class="tag" data-id="mx-master-4">
+      <div class="to">To: Chris</div>
+      <h2>Logitech MX Master 4 Mouse</h2>
+      <p class="why">The Graphite one. I use a mouse all day, and this one has buttons I can set up for work shortcuts.</p>
+      <div class="row">
+        <div class="price">$109.99<small>at Amazon</small></div>
+        <a class="buy" href="https://www.amazon.com/dp/B0FC5SJNQX" target="_blank" rel="noopener">Buy at Amazon</a>
+      </div>
+      <div class="claim"></div>
+    </article>
+
+    <article class="tag" data-id="samsung-990-evo-plus-4tb">
+      <div class="to">To: Chris</div>
+      <h2>Samsung 990 EVO Plus 4TB SSD</h2>
+      <p class="why">The drive that goes inside the OWC enclosure. One is plenty.</p>
+      <div class="row">
+        <div class="price">$749.99<small>at Amazon</small></div>
+        <a class="buy" href="https://www.amazon.com/dp/B0DHLBDSP7" target="_blank" rel="noopener">Buy at Amazon</a>
+      </div>
+      <div class="claim"></div>
+    </article>
+
+    <article class="tag" data-id="wolfbox-mf60">
+      <div class="to">To: Chris</div>
+      <h2>WOLFBOX MF60 Cordless Air Duster</h2>
+      <p class="why">A rechargeable blower for cleaning dust out of my computer, keyboard and desk.</p>
+      <div class="row">
+        <div class="price">$28.99<small>at Amazon</small></div>
+        <a class="buy" href="https://www.amazon.com/dp/B0GF74ZGDZ" target="_blank" rel="noopener">Buy at Amazon</a>
+      </div>
+      <div class="claim"></div>
+    </article>
+
+    <article class="tag" data-id="blue-yeti">
+      <div class="to">To: Chris</div>
+      <h2>Logitech Blue Yeti USB Microphone</h2>
+      <p class="why">The all-black (Blackout) one. A desk mic for calls and recording on my Mac mini. It's half off right now.</p>
+      <div class="row">
+        <div class="price">$69.86<small>at Amazon</small></div>
+        <a class="buy" href="https://www.amazon.com/dp/B00N1YPXW2" target="_blank" rel="noopener">Buy at Amazon</a>
+      </div>
+      <div class="claim"></div>
+    </article>
+  </section>
+
+  <footer>
+    <p>Prices checked November 28 and 29, 2026, and they may have changed since.</p>
+    <p>Marked as bought by mistake? Tap Undo on that item and it goes back on the list.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // Set after deploying apps-script/Code.gs as a web app. Empty = plain read-only list.
+  var API = '';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.tag[data-id]'));
+  var note = document.getElementById('note');
+  var taken = {}, mine = {}, busy = {}, asking = null, loaded = false;
+  var token = '';
+  try { token = localStorage.getItem('xmas-token') || ''; if (!token) { token = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()) + 'xmas'; localStorage.setItem('xmas-token', token); } } catch (e) { token = token || (String(Math.random()).slice(2) + Date.now() + 'xmas-session'); }
+  try { mine = JSON.parse(localStorage.getItem('xmas-mine') || '{}') || {}; } catch (e) { mine = {}; }
+  function saveMine(){ try { localStorage.setItem('xmas-mine', JSON.stringify(mine)); } catch (e) {} }
+
+  function say(msg){ if (msg) { note.textContent = msg; note.hidden = false; } else { note.textContent = ''; note.hidden = true; } }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function button(label, cls, onclick, disabled){
+    var b = el('button', 'claim-btn' + (cls ? ' ' + cls : ''), label);
+    b.type = 'button'; b.disabled = !!disabled; b.addEventListener('click', onclick); return b;
+  }
+
+  function render(){
+    cards.forEach(function(card){
+      var id = card.dataset.id;
+      var isTaken = !!taken[id];
+      var isMine = isTaken && !!mine[id];
+      var area = card.querySelector('.claim');
+      var buy = card.querySelector('.buy');
+      card.classList.toggle('taken', isTaken);
+      buy.hidden = isTaken;
+      area.textContent = '';
+      if (isTaken) {
+        var s = el('p', 'state');
+        if (isMine) { s.appendChild(el('strong', '', 'You bought this.')); }
+        else { s.appendChild(el('strong', '', 'Already bought.')); s.appendChild(document.createTextNode(' Someone has this one covered.')); }
+        area.appendChild(s);
+        if (isMine) area.appendChild(button('Undo', 'quiet', function(){ unclaim(id); }, busy[id]));
+      } else if (API && loaded) {
+        if (asking === id) {
+          var lab = el('label', 'name-label', 'Your name (optional, only Chris sees it)');
+          var inp = el('input', 'name-input'); inp.type = 'text'; inp.maxLength = 60; inp.autocomplete = 'name';
+          lab.appendChild(inp);
+          area.appendChild(lab);
+          area.appendChild(button('Confirm', '', function(){ claim(id, inp.value); }, busy[id]));
+          area.appendChild(button('Cancel', 'quiet', function(){ asking = null; render(); }, busy[id]));
+        } else {
+          area.appendChild(button('I bought this', '', function(){ asking = id; render(); }, busy[id]));
+        }
+      }
+    });
+  }
+
+  function post(payload){
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }).then(function(r){ return r.json(); });
+  }
+
+  function claim(id, name){
+    if (busy[id]) return;
+    busy[id] = true; render();
+    post({ action: 'claim', id: id, token: token, name: name || '' }).then(function(res){
+      if (res.ok) { taken[id] = true; mine[id] = true; saveMine(); say(''); }
+      else if (res.error === 'already_taken') { taken[id] = true; say('Someone just bought that one. Pick another!'); }
+      else { say('Could not save that. Try again in a moment.'); }
+    }).catch(function(){ say('Could not save that. Check your connection and try again.'); })
+      .then(function(){ busy[id] = false; asking = null; render(); });
+  }
+
+  function unclaim(id){
+    if (busy[id]) return;
+    busy[id] = true; render();
+    post({ action: 'unclaim', id: id, token: token }).then(function(res){
+      if (res.ok) { delete taken[id]; delete mine[id]; saveMine(); say(''); }
+      else { say('Could not undo that one.'); }
+    }).catch(function(){ say('Could not undo that. Try again in a moment.'); })
+      .then(function(){ busy[id] = false; render(); });
+  }
+
+  function refresh(){
+    if (!API) return;
+    fetch(API).then(function(r){ return r.json(); }).then(function(res){
+      if (!res.ok) throw new Error('bad');
+      var next = {}; res.taken.forEach(function(id){ next[id] = true; });
+      Object.keys(mine).forEach(function(id){ if (!next[id]) delete mine[id]; });
+      taken = next; loaded = true; saveMine(); say(''); render();
+    }).catch(function(){ if (!loaded) say('Can’t load the bought list right now, so the buttons are off. Reload to try again.'); });
+  }
+
+  render();
+  refresh();
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && !asking) refresh(); });
+})();
+</script>
+
+</body>
+</html>
