@@ -1,9 +1,11 @@
 /**
- * Christmas list claims backend. Paste into script.google.com (signed in as the sheet's owner),
- * then Deploy > New deployment > Web app: Execute as "Me", Who has access "Anyone".
- * It only reads and writes the "Claims" tab of the sheet below. Nothing else.
+ * @OnlyCurrentDoc
+ * Christmas list claims backend. Paste into the claims sheet's own script editor
+ * (Extensions > Apps Script), then Deploy > New deployment > Web app:
+ * Execute as "Me", Who has access "Anyone".
+ * @OnlyCurrentDoc limits its Google permission to this one spreadsheet.
+ * It only reads and writes the "Claims" tab. Nothing else.
  */
-var SHEET_ID = '1IC3KYrL8nA5m7eyAI0NJOJ6SLRt0HYzfDtLoQXqp_iE';
 
 // Only these item ids can be claimed. Keep in sync with data-id in index.html.
 var ITEMS = {
@@ -18,7 +20,7 @@ var ITEMS = {
 };
 
 function sheet_() {
-  return SpreadsheetApp.openById(SHEET_ID).getSheetByName('Claims');
+  return SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Claims');
 }
 
 function json_(obj) {
