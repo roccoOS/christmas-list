@@ -16,7 +16,8 @@ var ITEMS = {
   'mx-master-4': 'Logitech MX Master 4 Mouse',
   'samsung-990-evo-plus-4tb': 'Samsung 990 EVO Plus 4TB SSD',
   'wolfbox-mf60': 'WOLFBOX MF60 Cordless Air Duster',
-  'blue-yeti': 'Logitech Blue Yeti USB Microphone'
+  'blue-yeti': 'Logitech Blue Yeti USB Microphone',
+  'porsche-pepita-mug': 'Porsche Pepita Thermal Coffee Mug'
 };
 
 function sheet_() {
