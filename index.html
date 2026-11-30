@@ -24,6 +24,8 @@ header{display:grid;gap:10px;text-align:left}
 .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(44px,8vw,76px);line-height:1;margin:0;color:var(--snow);text-wrap:balance}
 .lede{max-width:60ch;margin:0;color:#c9d8cf}
+.greet{font-family:var(--display);font-size:clamp(26px,4vw,34px);line-height:1.15;color:var(--snow)}
+.lede strong{color:var(--snow)}
 .note{max-width:60ch;margin:0;padding:10px 14px;border-left:3px solid var(--gold);background:rgba(255,255,255,.06);color:var(--snow);font-size:15px}
 .tags{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:start}
 .tag{position:relative;background:var(--tag);color:var(--tag-ink);border-radius:6px 6px 14px 14px;padding:44px 24px 24px;display:grid;gap:14px;min-width:0;
@@ -64,7 +66,8 @@ footer p{margin:0}
   <header>
     <div class="eyebrow">Christmas 2026</div>
     <h1>Chris's Christmas List</h1>
-    <p class="lede">These are the things I'd love this year. Each button goes straight to the store, so you can order from there. After you buy something, tap <strong>I bought this</strong> so nobody else doubles up.</p>
+    <p class="lede greet">Merry Christmas!</p>
+    <p class="lede">Instructions: Each button goes straight to the store, so you can order from there. After you buy something, tap "<strong>I bought this</strong>" so nobody else doubles up.</p>
     <p class="note" id="note" role="status" hidden></p>
   </header>
 
@@ -91,17 +94,6 @@ footer p{margin:0}
       <div class="claim"></div>
     </article>
 
-    <article class="tag" data-id="owc-express-4m2">
-      <div class="to">To: Chris</div>
-      <h2>OWC Express 4M2 SSD Enclosure</h2>
-      <p class="why">A four-slot USB4 case for NVMe drives. It holds all my footage.</p>
-      <div class="row">
-        <div class="price">$199.99<small>at Amazon</small></div>
-        <a class="buy" href="https://www.amazon.com/dp/B0FFJWMRN2" target="_blank" rel="noopener">Buy at Amazon</a>
-      </div>
-      <div class="claim"></div>
-    </article>
-
     <article class="tag" data-id="stream-deck-plus">
       <div class="to">To: Chris</div>
       <h2>Elgato Stream Deck +</h2>
@@ -120,17 +112,6 @@ footer p{margin:0}
       <div class="row">
         <div class="price">$109.99<small>at Amazon</small></div>
         <a class="buy" href="https://www.amazon.com/dp/B0FC5SJNQX" target="_blank" rel="noopener">Buy at Amazon</a>
-      </div>
-      <div class="claim"></div>
-    </article>
-
-    <article class="tag" data-id="samsung-990-evo-plus-4tb">
-      <div class="to">To: Chris</div>
-      <h2>Samsung 990 EVO Plus 4TB SSD</h2>
-      <p class="why">The drive that goes inside the OWC enclosure. One is plenty.</p>
-      <div class="row">
-        <div class="price">$749.99<small>at Amazon</small></div>
-        <a class="buy" href="https://www.amazon.com/dp/B0DHLBDSP7" target="_blank" rel="noopener">Buy at Amazon</a>
       </div>
       <div class="claim"></div>
     </article>
