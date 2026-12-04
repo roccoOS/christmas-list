@@ -33,6 +33,8 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(44px,8vw,76px);lin
 .tag::before{content:"";position:absolute;top:14px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--pine);box-shadow:inset 0 0 0 3px var(--gold)}
 .tag.taken{background:var(--tag-taken)}
 .to{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:center}
+.tag.taken .to,.tag:not(.taken) .purchase-status{display:none}
+.purchase-status{margin:0;padding:7px 10px;border-radius:6px;background:var(--pine);color:var(--snow);font-size:14px;font-weight:700;letter-spacing:.06em;text-align:center;text-transform:uppercase}
 .tag h2{font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
 .why{margin:0;color:var(--muted);font-size:15px}
 .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-top:1px dashed #cbb99a;padding-top:14px;margin-top:auto}
@@ -46,8 +48,6 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(44px,8vw,76px);lin
 .buy:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .claim{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .claim:empty{display:none}
-.state{margin:0;font-size:15px;font-weight:500;color:var(--tag-ink)}
-.state strong{font-weight:700}
 .claim-btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:9px 16px;border-radius:999px;border:2px solid var(--pine);background:transparent;color:var(--pine);cursor:pointer}
 .claim-btn:hover{background:var(--pine);color:var(--snow)}
 .claim-btn:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
@@ -77,6 +77,7 @@ footer p{margin:0}
   <section class="tags" aria-label="Wish list">
     <article class="tag" data-id="porsche-artifacts">
       <div class="to">To: Chris</div>
+      <p class="purchase-status"></p>
       <h2>Artifacts: Porsche Motorsport</h2>
       <p class="why">The big book of Porsche's racing history, from ERG.</p>
       <div class="row">
@@ -88,6 +89,7 @@ footer p{margin:0}
 
     <article class="tag" data-id="magic-keyboard">
       <div class="to">To: Chris</div>
+      <p class="purchase-status"></p>
       <h2>Apple Magic Keyboard with Touch ID and Numeric Keypad</h2>
       <p class="why">The black-key version, USB-C. For a Mac with Apple silicon.</p>
       <div class="row">
@@ -99,6 +101,7 @@ footer p{margin:0}
 
     <article class="tag" data-id="stream-deck-plus">
       <div class="to">To: Chris</div>
+      <p class="purchase-status"></p>
       <h2>Elgato Stream Deck +</h2>
       <p class="why">A deck of buttons and dials, so my everyday work tasks each take one press.</p>
       <div class="row">
@@ -110,6 +113,7 @@ footer p{margin:0}
 
     <article class="tag" data-id="mx-master-4">
       <div class="to">To: Chris</div>
+      <p class="purchase-status"></p>
       <h2>Logitech MX Master 4 Mouse</h2>
       <p class="why">The Graphite one. I use a mouse all day, and this one has buttons I can set up for work shortcuts.</p>
       <div class="row">
@@ -121,6 +125,7 @@ footer p{margin:0}
 
     <article class="tag" data-id="wolfbox-mf60">
       <div class="to">To: Chris</div>
+      <p class="purchase-status"></p>
       <h2>WOLFBOX MF60 Cordless Air Duster</h2>
       <p class="why">A rechargeable blower for cleaning dust out of my computer, keyboard and desk.</p>
       <div class="row">
@@ -132,6 +137,7 @@ footer p{margin:0}
 
     <article class="tag" data-id="blue-yeti">
       <div class="to">To: Chris</div>
+      <p class="purchase-status"></p>
       <h2>Logitech Blue Yeti USB Microphone</h2>
       <p class="why">The all-black (Blackout) one. A desk mic for calls and recording on my Mac mini. It's half off right now.</p>
       <div class="row">
@@ -143,6 +149,7 @@ footer p{margin:0}
 
     <article class="tag" data-id="yeti-rambler-16">
       <div class="to">To: Chris</div>
+      <p class="purchase-status"></p>
       <h2>YETI Rambler 16 oz Stackable Coffee Tumbler</h2>
       <p class="why">The Navy one with the MagSlider lid. A travel mug that fits in my car's cup holder.</p>
       <div class="row">
@@ -154,6 +161,7 @@ footer p{margin:0}
 
     <article class="tag" data-id="viair-evc31-pro">
       <div class="to">To: Chris</div>
+      <p class="purchase-status"></p>
       <h2>VIAIR EVC31 PRO Rechargeable Tire Inflator</h2>
       <p class="why">A cordless inflator I can keep in the car for airing my tires up at the track. It charges over USB-C and shuts off by itself at the pressure I set.</p>
       <div class="row">
@@ -197,15 +205,14 @@ footer p{margin:0}
       var isMine = isTaken && !!mine[id];
       var area = card.querySelector('.claim');
       var buy = card.querySelector('.buy');
+      var purchaseStatus = card.querySelector('.purchase-status');
+      var statusLabel = isMine ? 'You bought this' : 'Already bought';
+      if (purchaseStatus.textContent !== statusLabel) purchaseStatus.textContent = statusLabel;
       card.classList.toggle('taken', isTaken);
       var storeLabel = buy.textContent.replace(/^(Buy|View) at /, isTaken ? 'View at ' : 'Buy at ');
       if (buy.textContent !== storeLabel) buy.textContent = storeLabel;
       area.textContent = '';
       if (isTaken) {
-        var s = el('p', 'state');
-        if (isMine) { s.appendChild(el('strong', '', 'You bought this.')); }
-        else { s.appendChild(el('strong', '', 'Already bought.')); s.appendChild(document.createTextNode(' Someone has this one covered.')); }
-        area.appendChild(s);
         if (isMine) area.appendChild(button('Undo', 'quiet', function(){ unclaim(id); }, busy[id]));
       } else if (API && loaded) {
         if (asking === id) {
