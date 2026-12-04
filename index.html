@@ -40,6 +40,9 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(44px,8vw,76px);lin
 .price small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
 .buy{display:inline-block;background:var(--berry);color:var(--berry-ink);text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px}
 .buy:hover{filter:brightness(1.1)}
+.tag.taken .buy{background:#d0ccc5;color:#38342f}
+.tag.taken .buy:hover{background:#c3bfb8;text-decoration:underline}
+.tag.taken .buy:focus-visible{outline-color:#504a43}
 .buy:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .claim{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .claim:empty{display:none}
@@ -195,7 +198,8 @@ footer p{margin:0}
       var area = card.querySelector('.claim');
       var buy = card.querySelector('.buy');
       card.classList.toggle('taken', isTaken);
-      buy.hidden = isTaken;
+      var storeLabel = buy.textContent.replace(/^(Buy|View) at /, isTaken ? 'View at ' : 'Buy at ');
+      if (buy.textContent !== storeLabel) buy.textContent = storeLabel;
       area.textContent = '';
       if (isTaken) {
         var s = el('p', 'state');
